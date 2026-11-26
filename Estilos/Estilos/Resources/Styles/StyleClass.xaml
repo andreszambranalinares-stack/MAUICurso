@@ -1,0 +1,21 @@
+<ContentPage x:Class="Estilos.Resources.Styles.StyleClass"
+             Title="StyleClass"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+<ContentPage.Resources>
+    <Style Class="DarkButton" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="Purple"/>
+        <Setter Property="TextColor" Value="White"/>
+    </Style>
+    
+    <Style Class="LightButton" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="White"/>
+        <Setter Property="TextColor" Value="Purple"/>
+    </Style>
+</ContentPage.Resources>
+
+    <VerticalStackLayout>
+        <Button StyleClass="ButtonText,DarkButton" Text="Hola"/>
+        <Button StyleClass="ButtonText,LightButton" Text="Mundo"/>
+    </VerticalStackLayout>
+</ContentPage>

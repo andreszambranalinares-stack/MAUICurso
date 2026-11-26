@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    PÁGINA DE DETALLE: solo UNA mascota, la que has tocado en la principal.
+    AQUÍ NO HAY CollectionView: no hay que repetir nada, es una sola mascota.
+
+    Su BindingContext es el MISMO MascotaViewModel que el de la principal
+    (se lo pasamos en el constructor). Por eso los bindings llevan delante
+    la ruta MascotaSeleccionada. ("dentro del ViewModel, coge la mascota
+    seleccionada, y de ella su Nombre").
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AdoptaProyecto.MVVM.View.MascotaDetallesView"
+             Title="Detalles">
+
+    <VerticalStackLayout Padding="20" Spacing="12">
+
+        <Image Source="{Binding MascotaSeleccionada.Imagen}" HeightRequest="250" Aspect="AspectFit" />
+
+        <Label Text="{Binding MascotaSeleccionada.Nombre}"
+               FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" />
+
+        <Label Text="{Binding MascotaSeleccionada.Raza}"
+               FontSize="18" HorizontalOptions="Center" />
+
+        <!-- El estado en texto, tal cual: "Disponible para adopción" o "Adoptado" -->
+        <Label Text="{Binding MascotaSeleccionada.Adopcion}"
+               FontSize="18" FontAttributes="Italic" HorizontalOptions="Center" />
+
+        <!--
+            AQUÍ SE USA EL CONVERTER.
+            Un CheckBox necesita un bool en IsChecked, pero Adopcion es un string.
+            El converter hace de "traductor":  "Adoptado" -> true,  otro texto -> false.
+            {StaticResource AdopcionABool} es el converter registrado en App.xaml con esa x:Key.
+            IsEnabled="False" para que el usuario no lo pueda marcar a mano:
+            solo se marca solo cuando pulsas "Adoptar".
+            Mode=OneWay: el dato solo viaja del ViewModel al CheckBox. IsChecked es TwoWay
+            por defecto (igual que el Text de un Entry); aquí no queremos que el CheckBox
+            escriba en Adopcion, así que lo dejamos claro.
+        -->
+        <HorizontalStackLayout HorizontalOptions="Center">
+            <CheckBox IsChecked="{Binding MascotaSeleccionada.Adopcion, Mode=OneWay, Converter={StaticResource AdopcionABool}}"
+                      IsEnabled="False" />
+            <Label Text="Adoptado" VerticalOptions="Center" />
+        </HorizontalStackLayout>
+
+        <!--
+            Los dos botones, uno al lado del otro: Grid de 2 columnas iguales (* y *).
+            Cada botón tiene su Clicked, que es un método del .xaml.cs.
+        -->
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Button Grid.Column="0" Text="Volver y seguir mirando" Clicked="Volver_Clicked" />
+            <Button Grid.Column="1" Text="Adoptar" Clicked="Adoptar_Clicked" />
+        </Grid>
+
+    </VerticalStackLayout>
+</ContentPage>

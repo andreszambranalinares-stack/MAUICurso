@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    PÁGINA PRINCIPAL: lista de mascotas en tarjetas, 2 por fila.
+    (En XAML los comentarios van entre estos símbolos; // solo vale en C#)
+
+    Su BindingContext es el MascotaViewModel (se asigna en el .xaml.cs),
+    así que cualquier {Binding Algo} de aquí busca "Algo" en el ViewModel.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AdoptaProyecto.MVVM.View.MascotaViewPrincipal"
+             Title="Adopta una mascota">
+
+    <!--
+        Grid de la PÁGINA con 2 filas:
+          fila 0 (Auto) = el título, ocupa lo que mida.
+          fila 1 (*)    = la CollectionView, ocupa TODO lo que sobra.
+        Si metes una CollectionView dentro de un VerticalStackLayout no hace scroll,
+        porque el StackLayout le deja crecer sin límite. Con la fila * sí lo hace.
+    -->
+    <Grid RowDefinitions="Auto,*" Padding="10" RowSpacing="10">
+
+        <Label Grid.Row="0" Text="Adopta a tu mascota"
+               FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
+
+        <!--
+            ItemsSource      = DE DÓNDE saca los elementos: la lista ColeccionMascotas del ViewModel.
+            SelectionMode    = Single: solo se puede tocar una mascota a la vez.
+            SelectedItem     = la mascota que tocas se GUARDA en MascotaSeleccionada del ViewModel.
+            SelectionChanged = evento del .xaml.cs que salta al tocar: ahí solo navegamos.
+        -->
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding ColeccionMascotas}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding MascotaSeleccionada}"
+                        SelectionChanged="CollectionView_SelectionChanged">
+
+            <!--
+                ItemsLayout = CÓMO coloca la CollectionView las tarjetas.
+                Por defecto: una debajo de otra (lista).
+                GridItemsLayout con Span="2" = rejilla de 2 COLUMNAS.
+                Las FILAS no se escriben: salen solas según cuántas mascotas haya
+                (4 mascotas = 2 filas, 7 mascotas = 4 filas...).
+            -->
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="2"
+                                 HorizontalItemSpacing="10" VerticalItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+
+            <!--
+                ItemTemplate / DataTemplate = el "molde" de UNA tarjeta.
+                La CollectionView lo repite una vez por cada mascota de la lista.
+                DENTRO del DataTemplate el BindingContext ya NO es el ViewModel:
+                es CADA Mascota. Por eso aquí se pone {Binding Nombre} y no
+                {Binding MascotaSeleccionada.Nombre}.
+            -->
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <!-- Border solo admite UN hijo: por eso todo va dentro de un VerticalStackLayout -->
+                    <Border StrokeShape="RoundRectangle 10" Stroke="Black" StrokeThickness="2" Padding="8">
+                        <VerticalStackLayout Spacing="4">
+
+                            <!-- HeightRequest fijo para que todas las tarjetas midan igual,
+                                 aunque una mascota no tenga foto (como Luna) -->
+                            <Image Source="{Binding Imagen}" HeightRequest="150" Aspect="AspectFill" />
+
+                            <Label Text="{Binding Nombre}" FontSize="18" FontAttributes="Bold" />
+                            <Label Text="{Binding Raza}" FontSize="14" />
+
+                            <!--
+                                EL TEXTO DE FUERA: "Disponible para adopción" o "Adoptado".
+                                Está enlazado a la propiedad Adopcion de ESTA mascota.
+                                Cuando en el detalle se cambia Adopcion = "Adoptado",
+                                Fody avisa (PropertyChanged) y este Label se actualiza solo.
+                            -->
+                            <Label Text="{Binding Adopcion}" FontSize="14" FontAttributes="Italic" />
+
+                        </VerticalStackLayout>
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

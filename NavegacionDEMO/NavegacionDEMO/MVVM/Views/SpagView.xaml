@@ -1,0 +1,16 @@
+<ContentPage x:Class="NavegacionDEMO.MVVM.Views.SpagView"
+             Title="SpagView"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <VerticalStackLayout>
+
+        <CollectionView ItemsSource="{Binding Categorias}">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Label Text="{Binding NombreCategoria}" />
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

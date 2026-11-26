@@ -1,0 +1,72 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Ahorcado.Models.DiseñoAhorcado"
+             Title="DiseñoAhorcado">
+        
+    <VerticalStackLayout
+        >
+        <Label
+            Text="Home"
+            FontSize="Large"
+            BackgroundColor="Purple"
+            />
+        <HorizontalStackLayout 
+            VerticalOptions="Center"    
+            HorizontalOptions="Center">
+            <Label Text="Errors:    " 
+                />
+            <Label VerticalOptions="Center"
+                   Text="{Binding  numeroErrores}"
+                   x:Name="lblError" 
+                   HorizontalOptions="Center"  
+                   />
+        <Label VerticalOptions="Center"
+               Text=" of 6"
+               HorizontalOptions="Center"/>
+        </HorizontalStackLayout>
+
+        
+        <Image x:Name="imgAhorcado"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Center"
+                   Source="{Binding ImagenAhorcado}"
+                   HeightRequest="185"
+                   />
+                   
+            <Label x:Name="lblPalabra"
+                   VerticalOptions="Center"
+                   Text="{Binding palabraSecreta}" 
+                   HorizontalOptions="Center"
+                   FontSize="50"
+                   Padding="30"/>
+
+            <Button x:Name="btnReset"
+                   HorizontalOptions="Center"
+                   BackgroundColor="Purple"
+                   TextColor="White"
+                   Text="Reset"
+                   Clicked="btnReset_Clicked"
+                    HeightRequest="20"
+                   WidthRequest="90"/>
+
+
+        <FlexLayout
+            x:Name="flexLayout"
+            BindableLayout.ItemsSource="{Binding letras}"
+            Wrap="Wrap"
+            Direction="Row"
+            JustifyContent="Center"
+            AlignItems="Center"
+            >
+            <BindableLayout.ItemTemplate>
+                <DataTemplate>
+                    <Button Text="{Binding .}" Clicked="Button_Clicked" />
+             </DataTemplate>
+            </BindableLayout.ItemTemplate>
+        </FlexLayout>
+        
+          
+      
+
+    </VerticalStackLayout>
+</ContentPage>

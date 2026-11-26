@@ -1,0 +1,18 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Compilation outputs
+**/bin/
+**/obj/
+
+# Local signing files
+*.pfx
+*.p12
+*.keystore
+*.jks
+
+# Operating system files
+.DS_Store
+Thumbs.db

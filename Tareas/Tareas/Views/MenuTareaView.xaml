@@ -1,0 +1,66 @@
+<ContentPage x:Class="Tareas.Views.MenuTareaView"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <!-- Título de la página -->
+
+    <!-- Grid principal -->
+    <Grid RowDefinitions="Auto,Auto,100,Auto,*"
+          Padding="15"
+          RowSpacing="10">
+
+       
+            <Label Grid.Row="0"
+                   Text="Mis Tareas"
+                   BackgroundColor="Purple"
+                   TextColor="White"
+                   FontSize="18"/>
+                        
+            
+            <Label Grid.Row="1"
+                   Text="Categorias"          
+                   TextColor="gray" />
+       
+        <!-- Lista horizontal de categorias -->
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Tareas}" HorizontalOptions="Start">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Label Text="{Binding categoria.Nombre}" />
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        
+        <!--Subtitulo de tareas-->
+
+
+        <Label Grid.Row="3"
+               Text="Tareas Pendientes"
+               TextColor="Gray"
+               ></Label>
+        <!-- Lista vertical de Tareas -->
+        <CollectionView Grid.Row="4" ItemsSource="{Binding Tareas}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <HorizontalStackLayout>
+                        <CheckBox IsChecked="{Binding completada}"/>
+                        <Label Text="{Binding nombre}" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        
+        <Button Grid.Row="6"
+                Clicked="Button_Clicked"
+                Text="+"
+                WidthRequest="60"
+                HeightRequest="60"
+                CornerRadius="30"
+               
+                FontSize="28"
+                BackgroundColor="Purple"
+                TextColor="White"
+                HorizontalOptions="End"
+                VerticalOptions="End"
+                Margin="20" />
+
+    </Grid>
+</ContentPage>
